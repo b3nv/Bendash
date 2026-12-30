@@ -8,56 +8,78 @@
 <title>Family dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e9eef0;--panel:#f8fafb;--ink:#17262e;--mute:#5d6f78;--line:#cdd8dd;--accent:#17262e;--accent-ink:#f8fafb;--today:#ffd66b;--font:'Figtree',system-ui,sans-serif;--disp:'Bricolage Grotesque','Figtree',system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#10191e;--panel:#18242b;--ink:#e8eff2;--mute:#90a4ad;--line:#2b3b44;--accent:#e8eff2;--accent-ink:#10191e;--today:#b88a12}}
+:root{--ink:#2a2140;--mute:#6b6280;--line:rgba(60,40,90,.13);--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.78);--solid:#fdf9ff;--bg:rgba(255,255,255,.62);--accent:#2a2250;--accent-ink:#fff;--font:'Figtree',system-ui,sans-serif;--disp:'Bricolage Grotesque','Figtree',system-ui,sans-serif;--bgimg:linear-gradient(135deg,#f9c4d6 0%,#dcc4f1 48%,#b9d6f6 100%)}
+@media (prefers-color-scheme:dark){:root{--ink:#f1eaff;--mute:#b4a9cc;--line:rgba(255,255,255,.15);--glass:rgba(34,26,62,.62);--glass2:rgba(70,56,112,.7);--solid:#261d45;--bg:rgba(255,255,255,.09);--accent:#f1eaff;--accent-ink:#241a40;--bgimg:linear-gradient(135deg,#3a1d44 0%,#262a5c 50%,#16405a 100%)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.4 var(--font);touch-action:manipulation;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.app{max-width:1500px;margin:0 auto;padding:16px;display:grid;gap:16px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
-h2{font:600 1rem var(--disp);margin:0 0 12px;color:var(--mute)}
-.hdr{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center}
-.dow{font:800 clamp(2.4rem,4.5vw,3.8rem)/.95 var(--disp);letter-spacing:-.03em;margin:0}
-.full{font:400 1.25rem var(--disp);margin:6px 0 0}
-.time{font:600 1.1rem var(--font);color:var(--mute);margin-top:6px;font-variant-numeric:tabular-nums}
+html,body{margin:0;min-height:100%}
+body{background:var(--bgimg);background-attachment:fixed;color:var(--ink);font:16px/1.4 var(--font);touch-action:manipulation;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.app{max-width:1600px;margin:0 auto;padding:16px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:start}
+.panel{background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.5);border-radius:22px;padding:18px;min-width:0;box-shadow:0 8px 30px rgba(80,40,120,.08)}
+h2{font:600 .95rem var(--disp);margin:0 0 10px;color:var(--mute)}
+.side{position:sticky;top:16px;display:flex;flex-direction:column;gap:8px;min-height:calc(100vh - 32px)}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.05rem var(--disp);margin-bottom:8px}
+.logo{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffd1a8,#ff7fa8);flex:none}
+#nav{display:flex;flex-direction:column;gap:4px}
+#nav hr{border:0;border-top:1px solid var(--line);margin:8px 0;width:100%}
+.nv,.lg{border:0;background:none;text-align:left;border-radius:14px;padding:10px 12px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px;width:100%}
+.lg{font-weight:400;border-radius:12px;min-height:40px}
+.nv.on,.lg.on{background:var(--glass2);box-shadow:0 2px 10px rgba(80,40,120,.12)}
+.lg.on{font-weight:600}
+.leg{margin-top:10px}
+.sbot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.mainc{display:flex;flex-direction:column;gap:16px;min-width:0}
+.top{display:flex;align-items:center;gap:16px}
+.wp{font:800 1.4rem var(--disp);background:var(--glass2);padding:10px 18px;border-radius:99px;white-space:nowrap}
+.dow{font:800 clamp(1.8rem,3.5vw,2.8rem)/1 var(--disp);letter-spacing:-.03em}
+.full{color:var(--mute);margin-top:2px}
+.widgets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);gap:16px}
+.tm{font:800 2.6rem/1 var(--disp);letter-spacing:-.03em;margin:6px 0;font-variant-numeric:tabular-nums}
+.nxt{display:flex;gap:8px;align-items:center;font-size:1.15rem;margin-bottom:4px}
 .wx{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .now{display:flex;align-items:center;gap:12px}
-.now .big{font:800 2.8rem/1 var(--disp);letter-spacing:-.03em}
-.now .ico{font-size:2.6rem}
+.now .big{font:800 2.6rem/1 var(--disp);letter-spacing:-.03em}
+.now .ico{font-size:2.5rem}
 .days{display:flex;gap:6px}
-.days div{padding:6px 10px;border-radius:10px;background:var(--bg);font-size:.82rem;text-align:center;min-width:64px}
+.days div{padding:6px 10px;border-radius:14px;background:var(--bg);font-size:.82rem;text-align:center;min-width:62px}
 .days b{display:block;font-weight:600}.days span{font-size:1.3rem;display:block}
 .sub{color:var(--mute);font-size:.92rem}
-.side{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
 .pill{font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:none}
 .pill[data-ok="1"]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#16a34a;margin-right:6px}
-.main{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);gap:16px;align-items:start}
-.col{display:flex;flex-direction:column;gap:16px;min-width:0}
-.tabs{display:flex;gap:8px;margin-bottom:14px}
-.tabs button{flex:1}
-.tabs button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;min-height:44px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--glass2);border-radius:14px;padding:8px 14px;min-height:44px}
 button:hover{border-color:var(--mute)}
 button.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.pill{min-height:0}
 :focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
-input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;min-width:0;font-size:16px;width:100%}
-input[type=checkbox]{width:26px;height:26px;min-height:0;accent-color:var(--accent);flex:none}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 12px;min-height:44px;min-width:0;font-size:16px;width:100%}
+input[type=checkbox]{width:26px;height:26px;min-height:0;accent-color:#e0457b;flex:none}
 input[type=color]{width:56px;padding:3px}
-.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.cal-head h2{margin:0;font-size:1.4rem;color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+.cal-head h2{margin:0;font:800 1.5rem var(--disp);color:var(--ink)}
+.cvbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.cvbar select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.grid[hidden],.wk[hidden]{display:none}
 .grid .h{text-align:center;color:var(--mute);font-size:.85rem;padding-bottom:4px}
-.cell{aspect-ratio:1/.8;padding:5px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg);min-height:48px}
-.cell.out{opacity:.4}
-.cell.today{background:var(--today);color:#17262e;border-color:transparent}
+.cell{aspect-ratio:1/.8;padding:6px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg);min-height:48px;border-radius:16px}
+.cell.out{opacity:.45}
+.cell.today{background:linear-gradient(135deg,#ff8fb1,#ff9f7a);color:#fff;border-color:transparent}
 .cell.sel{outline:3px solid var(--accent);outline-offset:1px}
 .cell .n{font-weight:600}
 .cell .dots{display:flex;gap:3px;flex-wrap:wrap}
 .cell .dots i{width:8px;height:8px;border-radius:50%;display:block}
+.cell.today .dots i{box-shadow:0 0 0 2px #fff}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.wcol{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:10px;min-height:220px;cursor:pointer;min-width:0}
+.wcol.today{background:linear-gradient(180deg,rgba(255,150,180,.5),rgba(255,255,255,.2))}
+.wcol.sel{outline:3px solid var(--accent);outline-offset:1px}
+.wcol b{display:block}
+.wxd{display:block;font-size:.8rem;color:var(--mute);margin-bottom:8px}
+.wev{color:#fff;padding:5px 8px;border-radius:12px;margin-bottom:6px;font-size:.85rem;overflow-wrap:anywhere;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.ag b.d{display:block;margin:14px 0 2px}
 .form{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin:12px 0}
 .form .wide{grid-column:1/-1}
-.form input[type=time]{width:auto}.form select{width:auto}
+.form input[type=time],.form select{width:auto}
 .dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
 .row{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);min-height:52px}
 .row .t{flex:1;min-width:0}
@@ -65,44 +87,70 @@ input[type=color]{width:56px;padding:3px}
 .x{border:0;background:none;color:var(--mute);font-size:1.4rem;padding:2px 12px}
 .add{display:flex;gap:8px;margin-bottom:12px}
 .chform{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;margin-bottom:12px}
+.tdform{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;margin-bottom:12px}
+.tdform input[type=date]{width:auto}
+.late{color:#dc2626}
 .empty{color:var(--mute);padding:8px 0}
-.up{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.up li{display:flex;gap:10px;align-items:baseline}
-.mday{display:grid;grid-template-columns:90px repeat(3,1fr);gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
-.mday.today{background:var(--today);color:#17262e;border-radius:10px;padding:6px 8px}
-.mday.today input{color:var(--ink)}
+.mday{display:grid;grid-template-columns:90px repeat(3,1fr);gap:8px;align-items:center;padding:6px 8px;border-top:1px solid var(--line)}
+.mday.today{background:rgba(255,150,180,.3);border-radius:14px}
 .warn{color:#b45309;font-size:.9rem;margin-top:8px}
-dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;max-width:520px;width:94%;max-height:92vh;overflow:auto}
-dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog{background:var(--solid);color:var(--ink);border:1px solid var(--line);border-radius:22px;max-width:520px;width:94%;max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(20,10,40,.55)}
 dialog h3{font:600 1.05rem var(--disp);margin:20px 0 6px}
 dialog label{display:block;margin:10px 0 4px;color:var(--mute);font-size:.9rem}
 .mrow{display:flex;gap:8px;margin-bottom:6px}
+.mem{margin-bottom:14px}.mem>input{font-size:14px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-@media (max-width:900px){.main{grid-template-columns:1fr}.hdr{grid-template-columns:1fr}.side{flex-direction:row;align-items:center}.mday{grid-template-columns:1fr}.days{overflow-x:auto}}
+.ovg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.ovc{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px}
+.ovh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ovh h2{margin:0}
+.lnk{border:0;background:none;color:var(--mute);min-height:36px;padding:4px 8px;font-size:.85rem}
+.ovc .row{min-height:44px;padding:6px 0}
+@media (max-width:1100px){.widgets{grid-template-columns:1fr 1fr}.wxc{grid-column:1/-1;order:3}}
+@media (max-width:900px){.app{grid-template-columns:1fr}.side{position:static;min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center}.brand{margin:0}#nav{flex-direction:row;flex-wrap:wrap;width:auto}#nav hr{display:none}.nv{width:auto}.leg{width:100%;margin:0}#leg{display:flex;flex-wrap:wrap}.lg{width:auto}.sbot{margin:0 0 0 auto;flex-direction:row}.widgets{grid-template-columns:1fr}.wxc{order:0}.mday{grid-template-columns:1fr}.days{overflow-x:auto}}
+@media (max-width:700px){.wk{grid-template-columns:1fr}.wcol{min-height:0}.tdform,.chform{grid-template-columns:1fr 1fr}.tdform input[type=text],.chform input[type=text]{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="panel hdr">
-    <div><p class="dow" id="dow"></p><p class="full" id="full"></p><div class="time" id="time"></div></div>
-    <div class="wx" id="wx" aria-label="Weather"><span class="sub">Loading weather…</span></div>
-    <div class="side"><button id="setBtn">Settings</button><button class="pill" id="sync" data-ok="0">Local only</button></div>
-  </header>
+  <aside class="panel side">
+    <div class="brand"><span class="logo"></span><span id="famName">Family</span></div>
+    <nav id="nav" aria-label="Views">
+      <button class="nv" data-t="over">◎ Overview</button>
+      <button class="nv" data-v="day">☼ Day</button>
+      <button class="nv" data-v="week">▥ Week</button>
+      <button class="nv on" data-v="month">▦ Month</button>
+      <button class="nv" data-v="agenda">≡ Agenda</button>
+      <hr>
+      <button class="nv" data-t="todo">☑ To-do</button>
+      <button class="nv" data-t="groc">🛒 Groceries</button>
+      <button class="nv" data-t="chores">🧹 Chores</button>
+      <button class="nv" data-t="meals">🍽 Meals</button>
+    </nav>
+    <div class="leg"><h2>Calendars</h2><div id="leg"></div></div>
+    <div class="sbot"><button class="pill" id="sync" data-ok="0">Local only</button><button class="pri" id="setBtn">Settings</button></div>
+  </aside>
 
-  <div class="main">
+  <main class="mainc">
+    <div class="top"><span class="wp" id="wpill">…</span><div><div class="dow" id="dow"></div><div class="full" id="full"></div></div></div>
+    <div class="widgets">
+      <section class="panel" aria-label="Greeting"><div class="sub" id="greet"></div><div class="tm" id="time"></div><div class="sub" id="glance"></div></section>
+      <section class="panel wxc" aria-label="Weather"><div class="wx" id="wx"><span class="sub">Loading weather…</span></div></section>
+      <section class="panel" aria-label="Up next"><h2>Up next</h2><div id="next"></div></section>
+    </div>
+
     <section class="panel" aria-label="Planner">
-      <div class="tabs" role="tablist">
-        <button class="on" data-t="cal">Calendar</button><button data-t="chores">Chores</button><button data-t="meals">Meals</button>
-      </div>
+      <div id="t-over" hidden><div class="ovg" id="ov"></div></div>
 
       <div id="t-cal">
         <div class="cal-head">
-          <button id="prev" aria-label="Previous month">‹</button>
+          <button id="prev" aria-label="Previous">‹</button>
           <h2 id="mTitle"></h2>
-          <span><button id="todayBtn">Today</button> <button id="next" aria-label="Next month">›</button></span>
+          <span><button id="todayBtn">Today</button> <button id="next" aria-label="Next">›</button></span>
         </div>
-        <div class="grid" id="grid"></div>
+        <div class="grid" id="grid"></div><div class="wk" id="vw" hidden></div>
         <div class="warn" id="gWarn" hidden>Some Google Calendar events could not load. Check the API key and that the calendar is public.</div>
         <h2 id="dTitle" style="margin-top:18px"></h2>
         <div class="form">
@@ -112,6 +160,18 @@ dialog label{display:block;margin:10px 0 4px;color:var(--mute);font-size:.9rem}
           <button class="pri" id="evAdd">Add event</button>
         </div>
         <div id="dList"></div>
+      </div>
+
+      <div id="t-todo" hidden>
+        <div class="tdform"><input type="text" id="tdText" placeholder="Add a to-do, e.g. Book dentist" aria-label="To-do"><select id="tdWho" aria-label="Assigned to"></select><input type="date" id="tdDue" aria-label="Due date"><button class="pri" id="tdAdd">Add to-do</button></div>
+        <div class="cvbar"><select id="tdFil" aria-label="Show to-dos for"></select><button id="tdClear">Clear completed</button></div>
+        <div id="tdList"></div>
+      </div>
+
+      <div id="t-groc" hidden>
+        <div class="add"><input type="text" id="gIn" placeholder="Add an item" aria-label="Grocery item"><button class="pri" id="gAdd">Add</button></div>
+        <div id="gl"></div>
+        <div class="btns"><button id="gClear">Clear checked items</button></div>
       </div>
 
       <div id="t-chores" hidden>
@@ -134,31 +194,22 @@ dialog label{display:block;margin:10px 0 4px;color:var(--mute);font-size:.9rem}
         <div id="meals"></div>
       </div>
     </section>
-
-    <div class="col">
-      <section class="panel" aria-label="Grocery list">
-        <h2>Grocery list</h2>
-        <div class="add"><input type="text" id="gIn" placeholder="Add an item" aria-label="Grocery item"><button class="pri" id="gAdd">Add</button></div>
-        <div id="gl"></div>
-        <div class="btns"><button id="gClear">Clear checked items</button></div>
-      </section>
-      <section class="panel" aria-label="Coming up">
-        <h2>Coming up</h2>
-        <ul class="up" id="up"></ul>
-      </section>
-    </div>
-  </div>
+  </main>
 </div>
 
 <dialog id="dlg">
   <h2 style="color:var(--ink);font-size:1.3rem">Settings</h2>
+  <h3>Family name</h3>
+  <input type="text" id="famIn" aria-label="Family name">
   <h3>Weather</h3>
   <div class="mrow"><input type="text" id="city" aria-label="City"><button id="cityGo">Find</button></div>
   <div class="sub" id="cityMsg"></div>
   <label for="units">Temperature units</label>
   <select id="units"><option value="c">Celsius</option><option value="f">Fahrenheit</option></select>
-  <h3>Family members</h3>
+  <h3>Family members and calendars</h3>
+  <div class="sub">Each person gets a colour and their own calendar filter. Optionally link a Google Calendar so its events appear under that person.</div>
   <div id="mem"></div>
+  <div class="btns"><button id="memAdd">+ Add family member</button></div>
   <h3>Live sync (Firebase)</h3>
   <label for="fbUrl">Database URL</label>
   <input type="url" id="fbUrl" placeholder="https://your-project-default-rtdb.firebaseio.com">
@@ -178,7 +229,7 @@ dialog label{display:block;margin:10px 0 4px;color:var(--mute);font-size:.9rem}
 
 <script>
 const KEY='famdash.v1',SKEY='famdash.sync';
-const DEF={members:[{n:'Mom',c:'#0f766e'},{n:'Dad',c:'#2563eb'},{n:'Kid 1',c:'#c026d3'},{n:'Kid 2',c:'#d97706'}],events:[],groceries:[],chores:[],meals:{},gcal:{key:'',ids:[]},loc:{name:'Toronto',lat:43.6532,lon:-79.3832},units:'c'};
+const DEF={family:'Family',members:[{n:'Mom',c:'#0f766e'},{n:'Dad',c:'#2563eb'},{n:'Kid 1',c:'#c026d3'},{n:'Kid 2',c:'#d97706'}],events:[],groceries:[],chores:[],todos:[],meals:{},gcal:{key:'',ids:[]},loc:{name:'Toronto',lat:43.6532,lon:-79.3832},units:'c'};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let S=load(),C=lsGet(SKEY)||{},G=[],gErr=false;
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
@@ -192,7 +243,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const M=(w,f='Anyone')=>S.members[w]||{n:f,c:'#64748b'};
 const all=()=>S.events.concat(G);
 const mon=d=>{const x=new Date(d);x.setHours(12);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
-let view=new Date();view.setDate(1);let sel=key(new Date());let wk=mon(new Date());
+let cv='month',fil='all',WD={};let view=new Date();view.setDate(1);let sel=key(new Date());let wk=mon(new Date());
 
 /* date and time */
 function tick(){const n=new Date();
@@ -200,7 +251,7 @@ function tick(){const n=new Date();
  $('full').textContent=n.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
  $('time').textContent=n.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
  if(tick.last&&tick.last!==key(n)){sel=key(n);view=new Date(n.getFullYear(),n.getMonth(),1);wk=mon(n);renderAll()}
- tick.last=key(n)}
+ tick.last=key(n);const hr=n.getHours();$('greet').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+', '+(S.family||'Family');renderNext();renderOver()}
 setInterval(tick,15000);
 async function wl(){try{if('wakeLock' in navigator)await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wl()});
@@ -210,7 +261,7 @@ const WX=c=>c===0?['Clear','☀️']:c<=2?['Partly cloudy','⛅']:c===3?['Overca
 async function weather(){
  try{
   const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${S.loc.lat}&longitude=${S.loc.lon}&current=temperature_2m,apparent_temperature,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=5&temperature_unit=${S.units==='f'?'fahrenheit':'celsius'}`);
-  if(!r.ok)throw 0;const d=await r.json();const w=WX(d.current.weather_code),o='°';
+  if(!r.ok)throw 0;const d=await r.json();const w=WX(d.current.weather_code),o='°';WD={};d.daily.time.forEach((t,i)=>{WD[t]={i:WX(d.daily.weather_code[i])[1],h:Math.round(d.daily.temperature_2m_max[i])}});$('wpill').textContent=w[1]+' '+Math.round(d.current.temperature_2m)+o;renderCal();
   $('wx').innerHTML=`<div class="now"><span class="ico">${w[1]}</span><div><div class="big">${Math.round(d.current.temperature_2m)}${o}</div><div class="sub">${esc(S.loc.name)}: ${w[0]}, feels ${Math.round(d.current.apparent_temperature)}${o}</div></div></div>
   <div class="days">${d.daily.time.map((t,i)=>{const x=WX(d.daily.weather_code[i]);return `<div><b>${i?new Date(t+'T12:00').toLocaleDateString(undefined,{weekday:'short'}):'Today'}</b><span>${x[1]}</span>${Math.round(d.daily.temperature_2m_max[i])}${o}/${Math.round(d.daily.temperature_2m_min[i])}${o}<br>${d.daily.precipitation_probability_max[i]??0}%</div>`}).join('')}</div>`;
  }catch(e){$('wx').innerHTML='<span class="sub">Weather is unavailable. It will retry automatically.</span>'}
@@ -219,52 +270,104 @@ async function weather(){
 /* google calendar (read-only) */
 async function gcal(){
  const g=S.gcal||{};G=[];gErr=false;
- if(g.key&&(g.ids||[]).length){
+ const src=(g.ids||[]).map(id=>[id,-1]).concat(S.members.map((m,i)=>[m.gid,i]).filter(x=>x[0]));
+ if(g.key&&src.length){
   const a=new Date();a.setDate(a.getDate()-40);const b=new Date();b.setDate(b.getDate()+150);
-  await Promise.all(g.ids.map(async id=>{try{
+  await Promise.all(src.map(async([id,w])=>{try{
    const r=await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(id)}/events?singleEvents=true&orderBy=startTime&maxResults=500&timeMin=${a.toISOString()}&timeMax=${b.toISOString()}&key=${encodeURIComponent(g.key)}`);
    if(!r.ok)throw 0;const d=await r.json();
    (d.items||[]).forEach(it=>{const t=it.summary||'(No title)';
-    if(it.start.dateTime){const s=new Date(it.start.dateTime);G.push({id:it.id,date:key(s),time:s.toTimeString().slice(0,5),title:t,who:-1})}
-    else{const s=new Date(it.start.date+'T12:00'),e=new Date(it.end.date+'T12:00');for(;s<e;s.setDate(s.getDate()+1))G.push({id:it.id+key(s),date:key(s),time:'',title:t,who:-1})}})
+    if(it.start.dateTime){const s=new Date(it.start.dateTime);G.push({id:it.id,date:key(s),time:s.toTimeString().slice(0,5),title:t,who:w,g:1})}
+    else{const s=new Date(it.start.date+'T12:00'),e=new Date(it.end.date+'T12:00');for(;s<e;s.setDate(s.getDate()+1))G.push({id:it.id+key(s),date:key(s),time:'',title:t,who:w,g:1})}})
   }catch(e){gErr=true}}))}
- $('gWarn').hidden=!gErr;renderAll()}
+ $('gWarn').hidden=!gErr;renderLegend();renderAll()}
 
 /* calendar */
+const fmt=d=>d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const cev=()=>{const f=fil;return f==='all'?all():all().filter(e=>f==='g'?e.who<0:e.who===+f)};
+const evLine=e=>`<div class="wev" style="background:${M(e.who,'Google Calendar').c}">${e.time?esc(e.time)+' ':''}<b>${esc(e.title)}</b></div>`;
 function renderCal(){
- $('mTitle').textContent=view.toLocaleDateString(undefined,{month:'long',year:'numeric'});
- const g=$('grid');g.innerHTML='';
- const start=new Date(view);start.setDate(1-((view.getDay()+6)%7));
- ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(d=>g.insertAdjacentHTML('beforeend',`<div class="h">${d}</div>`));
- const tk=key(new Date()),ev=all();
- for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);if(i>=35&&d.getMonth()!==view.getMonth())break;const k=key(d);
-  const es=ev.filter(e=>e.date===k);const b=document.createElement('button');
-  b.className='cell'+(d.getMonth()!==view.getMonth()?' out':'')+(k===tk?' today':'')+(k===sel?' sel':'');
-  b.setAttribute('aria-label',d.toDateString()+', '+es.length+' events');
-  b.innerHTML=`<span class="n">${d.getDate()}</span><span class="dots">${es.slice(0,6).map(e=>`<i style="background:${M(e.who,'Google Calendar').c}"></i>`).join('')}</span>`;
-  b.onclick=()=>{sel=k;renderCal();renderDay()};g.appendChild(b)}}
+ const ev=cev(),tk=key(new Date()),sd=new Date(sel+'T12:00');
+ $('grid').hidden=cv!=='month';$('vw').hidden=cv==='month'||cv==='day';
+ $('mTitle').textContent=cv==='month'?view.toLocaleDateString(undefined,{month:'long',year:'numeric'}):cv==='day'?sd.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}):cv==='week'?fmt(mon(sd))+' to '+fmt(new Date(mon(sd).getTime()+6*864e5)):'Agenda from '+fmt(sd);
+ if(cv==='month'){
+  const g=$('grid');g.innerHTML='';
+  const start=new Date(view);start.setDate(1-((view.getDay()+6)%7));
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(d=>g.insertAdjacentHTML('beforeend',`<div class="h">${d}</div>`));
+  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);if(i>=35&&d.getMonth()!==view.getMonth())break;const k=key(d);
+   const es=ev.filter(e=>e.date===k);const b=document.createElement('button');
+   b.className='cell'+(d.getMonth()!==view.getMonth()?' out':'')+(k===tk?' today':'')+(k===sel?' sel':'');
+   b.setAttribute('aria-label',d.toDateString()+', '+es.length+' events');
+   b.innerHTML=`<span class="n">${d.getDate()}</span><span class="dots">${es.slice(0,6).map(e=>`<i style="background:${M(e.who,'Google Calendar').c}"></i>`).join('')}</span>`;
+   b.onclick=()=>{sel=k;renderCal();renderDay()};g.appendChild(b)}
+ }else if(cv==='week'){
+  const a=mon(sd);$('vw').className='wk';
+  $('vw').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=new Date(a);d.setDate(a.getDate()+i);const k=key(d);
+   const es=ev.filter(e=>e.date===k).sort((x,y)=>(x.time||'').localeCompare(y.time||''));
+   return `<div class="wcol ${k===tk?'today':''} ${k===sel?'sel':''}" data-k="${k}" tabindex="0" role="button"><b>${d.toLocaleDateString(undefined,{weekday:'short',day:'numeric'})}</b><span class="wxd">${WD[k]?WD[k].i+' '+WD[k].h+'°':'&nbsp;'}</span>${es.length?es.map(evLine).join(''):'<span class="sub">Free</span>'}</div>`}).join('');
+  $('vw').querySelectorAll('.wcol').forEach(c=>{c.onclick=()=>{sel=c.dataset.k;renderAll()};c.onkeydown=e=>{if(e.key==='Enter')c.onclick()}});
+ }else if(cv==='agenda'){
+  const end=new Date(sd);end.setDate(end.getDate()+30);const ek=key(end);
+  const es=ev.filter(e=>e.date>=sel&&e.date<ek).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+  let h='',last='';
+  es.forEach(e=>{if(e.date!==last){last=e.date;h+=`<b class="d">${new Date(e.date+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</b>`}
+   const m=M(e.who,'Google Calendar');h+=`<div class="row"><i class="dot" style="background:${m.c}"></i><span class="t">${e.time?esc(e.time)+' ':''}<b>${esc(e.title)}</b> <span class="sub">${esc(m.n)}</span></span></div>`});
+  $('vw').className='ag';$('vw').innerHTML=h||'<div class="empty">Nothing in the next 30 days.</div>';
+ }}
 function renderDay(){
  $('dTitle').textContent=new Date(sel+'T12:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
- const es=all().filter(e=>e.date===sel).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+ const es=cev().filter(e=>e.date===sel).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
  $('dList').innerHTML=es.length?es.map(e=>{const m=M(e.who,'Google Calendar');
-  return `<div class="row"><i class="dot" style="background:${m.c}"></i><span class="t">${e.time?esc(e.time)+' ':''}<b>${esc(e.title)}</b> <span class="sub">${esc(m.n)}</span></span>${e.who>=0?`<button class="x" data-id="${e.id}" aria-label="Delete event">×</button>`:''}</div>`}).join(''):'<div class="empty">Nothing planned. Add an event above.</div>';
+  return `<div class="row"><i class="dot" style="background:${m.c}"></i><span class="t">${e.time?esc(e.time)+' ':''}<b>${esc(e.title)}</b> <span class="sub">${esc(m.n)}</span></span>${!e.g?`<button class="x" data-id="${e.id}" aria-label="Delete event">×</button>`:''}</div>`}).join(''):'<div class="empty">Nothing planned. Add an event above.</div>';
  $('dList').querySelectorAll('.x').forEach(b=>b.onclick=()=>{S.events=S.events.filter(e=>e.id!==b.dataset.id);save();renderAll()})}
-function renderUp(){
- const t=key(new Date());
- const l=all().filter(e=>e.date>=t).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''))).slice(0,7);
- $('up').innerHTML=l.length?l.map(e=>{const m=M(e.who,'Google Calendar');
-  return `<li><i class="dot" style="background:${m.c}"></i><span><b>${esc(e.title)}</b><br><span class="sub">${new Date(e.date+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}${e.time?', '+esc(e.time):''}, ${esc(m.n)}</span></span></li>`}).join(''):'<li class="empty">No upcoming events.</li>'}
-function fillWho(){const o=S.members.map((m,i)=>`<option value="${i}">${esc(m.n)}</option>`).join('');$('evWho').innerHTML=o;$('chWho').innerHTML=o+'<option value="-1">Anyone</option>'}
+function renderNext(){
+ const n=new Date(),tk=key(n),hm=n.toTimeString().slice(0,5);
+ const e=cev().filter(x=>x.date>tk||(x.date===tk&&(!x.time||x.time>=hm))).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')))[0];
+ if(!e){$('next').innerHTML='<div class="sub">Nothing coming up.</div>';return}
+ const m=M(e.who,'Google Calendar'),dl=new Date(e.date+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});let when;
+ if(e.time){const df=(new Date(e.date+'T'+e.time)-n)/6e4;when=df<60?'in '+Math.max(1,Math.round(df))+' min':e.date===tk?'at '+e.time:dl+', '+e.time}else when=e.date===tk?'today':dl;
+ $('next').innerHTML=`<div class="nxt"><i class="dot" style="background:${m.c}"></i><b>${esc(e.title)}</b></div><div class="sub">${when}, ${esc(m.n)}</div>`}
+function renderOver(){
+ const n=new Date(),tk=key(n),hm=n.toTimeString().slice(0,5),LIM=5;
+ const dl=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+ const card=(title,go,rows,total)=>`<section class="ovc"><div class="ovh"><h2>${title}</h2><button class="lnk" data-go="${go}">See all</button></div>${rows.length?rows.join(''):'<div class="empty">All clear.</div>'}${total>rows.length?`<div class="sub">+${total-rows.length} more</div>`:''}</section>`;
+ const ev=all().filter(x=>x.date>tk||(x.date===tk&&(!x.time||x.time>=hm))).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+ const evR=ev.slice(0,LIM).map(e=>{const m=M(e.who,'Google Calendar');return `<div class="row"><i class="dot" style="background:${m.c}"></i><span class="t"><b>${esc(e.title)}</b><br><span class="sub">${e.date===tk?'Today':dl(e.date)}${e.time?', '+esc(e.time):''}, ${esc(m.n)}</span></span></div>`});
+ const td=S.todos.filter(t=>!t.done).sort((a,b)=>(a.due?0:1)-(b.due?0:1)||(a.due||'').localeCompare(b.due||''));
+ const tdR=td.slice(0,LIM).map(t=>{const m=M(t.who),late=t.due&&t.due<tk;return `<div class="row"><i class="dot" style="background:${m.c}"></i><span class="t"><b>${esc(t.text)}</b><br><span class="sub ${late?'late':''}">${t.due?(late?'Overdue, ':'Due ')+dl(t.due)+', ':''}${esc(m.n)}</span></span></div>`});
+ const gr=S.groceries.filter(i=>!i.done);
+ const grR=gr.slice(0,LIM+1).map(i=>`<div class="row"><span class="t">${esc(i.text)}</span></div>`);
+ const ch=S.chores.filter(c=>!choreDone(c));
+ const chR=ch.slice(0,LIM).map(c=>{const m=M(c.who);return `<div class="row"><i class="dot" style="background:${m.c}"></i><span class="t"><b>${esc(c.text)}</b><br><span class="sub">${esc(m.n)}, ${c.rep}</span></span></div>`});
+ const mR=[];
+ for(let i=0;i<7&&mR.length<4;i++){const d=new Date(n);d.setDate(n.getDate()+i);const k=key(d),m=S.meals[k]||{};
+  const p=[['d','Dinner'],['l','Lunch'],['b','Breakfast']].filter(x=>m[x[0]]).map(x=>x[1]+': '+esc(m[x[0]]));
+  if(p.length)mR.push(`<div class="row"><span class="t"><b>${i?dl(k):'Today'}</b><br><span class="sub">${p.join(' · ')}</span></span></div>`)}
+ $('ov').innerHTML=card('Coming up','agenda',evR,ev.length)+card('To-do','todo',tdR,td.length)+card('Groceries','groc',grR,gr.length)+card('Chores','chores',chR,ch.length)+card('Meals','meals',mR,mR.length);
+ $('ov').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>document.querySelector('#nav ['+(b.dataset.go==='agenda'?'data-v':'data-t')+'="'+b.dataset.go+'"]').click())}
+function renderHdr(){$('famName').textContent=S.family||'Family';
+ $('glance').textContent=`${S.groceries.filter(i=>!i.done).length} to buy, ${S.chores.filter(c=>!choreDone(c)).length} chores, ${S.todos.filter(t=>!t.done).length} to-dos`}
+function renderLegend(){
+ const it=[['all','Everyone','#94a3b8']].concat(S.members.map((m,i)=>[String(i),m.n,m.c]),(S.gcal.key&&(S.gcal.ids||[]).length)?[['g','Google Calendar','#64748b']]:[]);
+ if(fil==='g'&&it.length-1===S.members.length)fil='all';
+ $('leg').innerHTML=it.map(([v,n,c])=>`<button class="lg ${fil===v?'on':''}" data-f="${v}"><i class="dot" style="background:${c}"></i>${esc(n)}</button>`).join('');
+ $('leg').querySelectorAll('button').forEach(b=>b.onclick=()=>{fil=b.dataset.f;renderLegend();renderAll()})}
+function fillWho(){const o=S.members.map((m,i)=>`<option value="${i}">${esc(m.n)}</option>`).join(''),a=o+'<option value="-1">Anyone</option>';
+ const keep=(id,h)=>{const e=$(id),v=e.value;e.innerHTML=h;if([...e.options].some(x=>x.value===v))e.value=v};
+ keep('evWho',o);keep('chWho',a);keep('tdWho',a);
+ renderLegend();
+ keep('tdFil','<option value="all">Everyone</option>'+a)}
 $('evAdd').onclick=()=>{const t=$('evTitle').value.trim();if(!t)return $('evTitle').focus();
  S.events.push({id:uid(),date:sel,time:$('evTime').value,title:t,who:+$('evWho').value});save();$('evTitle').value='';$('evTime').value='';renderAll()};
 $('evTitle').onkeydown=e=>{if(e.key==='Enter')$('evAdd').click()};
-$('prev').onclick=()=>{view.setMonth(view.getMonth()-1);renderCal()};
-$('next').onclick=()=>{view.setMonth(view.getMonth()+1);renderCal()};
+function step(n){if(cv==='month'){view.setMonth(view.getMonth()+n)}else{const d=new Date(sel+'T12:00');d.setDate(d.getDate()+n*(cv==='day'?1:cv==='week'?7:30));sel=key(d);view=new Date(d.getFullYear(),d.getMonth(),1)}renderAll()}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+
 $('todayBtn').onclick=()=>{const n=new Date();view=new Date(n.getFullYear(),n.getMonth(),1);sel=key(n);renderAll()};
 
 /* chores */
 const choreDone=c=>!!c.last&&(c.rep==='daily'?c.last===key(new Date()):c.rep==='weekly'?c.last>=key(mon(new Date())):true);
-function renderChores(){
+function renderChores(){renderHdr();
  const l=S.chores.slice().sort((a,b)=>choreDone(a)-choreDone(b));
  $('chList').innerHTML=l.length?l.map(c=>{const m=M(c.who),d=choreDone(c);
   return `<div class="row ${d?'done':''}"><input type="checkbox" data-id="${c.id}" ${d?'checked':''} aria-label="Done: ${esc(c.text)}"><span class="t"><b>${esc(c.text)}</b> <span class="sub">${c.rep}</span></span><i class="dot" style="background:${m.c}"></i><span class="sub">${esc(m.n)}</span><button class="x" data-del="${c.id}" aria-label="Remove chore">×</button></div>`}).join(''):'<div class="empty">No chores yet. Add one above.</div>';
@@ -288,8 +391,21 @@ $('wPrev').onclick=()=>{wk.setDate(wk.getDate()-7);renderMeals()};
 $('wNext').onclick=()=>{wk.setDate(wk.getDate()+7);renderMeals()};
 $('wToday').onclick=()=>{wk=mon(new Date());renderMeals()};
 
+/* to-do */
+function renderTodo(){renderHdr();
+ const f=$('tdFil').value||'all',tk=key(new Date());
+ const l=S.todos.filter(t=>f==='all'||t.who===+f).sort((a,b)=>(a.done-b.done)||(a.due||'9').localeCompare(b.due||'9'));
+ $('tdList').innerHTML=l.length?l.map(t=>{const m=M(t.who),late=!t.done&&t.due&&t.due<tk;
+  return `<div class="row ${t.done?'done':''}"><input type="checkbox" data-id="${t.id}" ${t.done?'checked':''} aria-label="Done: ${esc(t.text)}"><span class="t"><b>${esc(t.text)}</b>${t.due?` <span class="sub ${late?'late':''}">${late?'Overdue, ':'Due '}${new Date(t.due+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span>`:''}</span><i class="dot" style="background:${m.c}"></i><span class="sub">${esc(m.n)}</span><button class="x" data-del="${t.id}" aria-label="Remove to-do">×</button></div>`}).join(''):'<div class="empty">Nothing to do. Add a to-do above.</div>';
+ $('tdList').querySelectorAll('input').forEach(i=>i.onchange=()=>{S.todos.find(x=>x.id===i.dataset.id).done=i.checked;save();renderTodo()});
+ $('tdList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.todos=S.todos.filter(x=>x.id!==b.dataset.del);save();renderTodo()})}
+$('tdAdd').onclick=()=>{const t=$('tdText').value.trim();if(!t)return $('tdText').focus();S.todos.push({id:uid(),text:t,who:+$('tdWho').value,due:$('tdDue').value,done:false});save();$('tdText').value='';$('tdDue').value='';renderTodo()};
+$('tdText').onkeydown=e=>{if(e.key==='Enter')$('tdAdd').click()};
+$('tdFil').onchange=renderTodo;
+$('tdClear').onclick=()=>{S.todos=S.todos.filter(t=>!t.done);save();renderTodo()};
+
 /* groceries */
-function renderG(){
+function renderG(){renderHdr();
  const l=S.groceries;
  $('gl').innerHTML=l.length?l.map(i=>`<div class="row ${i.done?'done':''}"><input type="checkbox" data-id="${i.id}" ${i.done?'checked':''} aria-label="Got ${esc(i.text)}"><span class="t">${esc(i.text)}</span><button class="x" data-del="${i.id}" aria-label="Remove ${esc(i.text)}">×</button></div>`).join(''):'<div class="empty">The list is empty. Add what you need.</div>';
  $('gl').querySelectorAll('input').forEach(c=>c.onchange=()=>{S.groceries.find(x=>x.id===c.dataset.id).done=c.checked;S.groceries.sort((a,b)=>a.done-b.done);save();renderG()});
@@ -299,7 +415,10 @@ $('gIn').onkeydown=e=>{if(e.key==='Enter')$('gAdd').click()};
 $('gClear').onclick=()=>{S.groceries=S.groceries.filter(i=>!i.done);save();renderG()};
 
 /* tabs */
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['cal','chores','meals'].forEach(t=>$('t-'+t).hidden=t!==b.dataset.t)});
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));
+ const t=b.dataset.t||'cal';['over','cal','todo','groc','chores','meals'].forEach(x=>$('t-'+x).hidden=x!==t);
+ if(b.dataset.v){cv=b.dataset.v;const d=new Date(sel+'T12:00');view=new Date(d.getFullYear(),d.getMonth(),1);renderAll()}});
 
 /* live sync via Firebase Realtime Database (REST + server-sent events) */
 let es=null,pt=null;
@@ -320,19 +439,32 @@ function push(now){
  pt=setTimeout(async()=>{try{await fetch(sUrl(),{method:'PUT',body:JSON.stringify(ser())});status('Synced',1)}catch(e){status('Offline, retrying',0)}},now?0:400)}
 function applyRemote(str){
  if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){setTimeout(()=>applyRemote(str),2000);return}
- const before=JSON.stringify([S.loc,S.units,S.gcal]);
+ const before=JSON.stringify([S.loc,S.units,S.gcal,S.members.map(m=>m.gid)]);
  try{S=Object.assign(clone(DEF),JSON.parse(str));localStorage.setItem(KEY,ser())}catch(e){return}
  fillWho();renderAll();
- if(before!==JSON.stringify([S.loc,S.units,S.gcal])){weather();gcal()}}
+ if(before!==JSON.stringify([S.loc,S.units,S.gcal,S.members.map(m=>m.gid)])){weather();gcal()}}
 $('fbGo').onclick=()=>{C={db:$('fbUrl').value.trim(),code:$('fbCode').value.trim()};if(!C.db||!C.code)return;try{localStorage.setItem(SKEY,JSON.stringify(C))}catch(e){}connect()};
 $('fbOff').onclick=()=>{C={};try{localStorage.removeItem(SKEY)}catch(e){}connect()};
 $('sync').onclick=()=>$('setBtn').click();
 
 /* settings */
-function renderMem(){$('mem').innerHTML=S.members.map((m,i)=>`<div class="mrow"><input type="text" value="${esc(m.n)}" data-n="${i}" aria-label="Name ${i+1}"><input type="color" value="${m.c}" data-c="${i}" aria-label="Colour ${i+1}"></div>`).join('');
- $('mem').querySelectorAll('[data-n]').forEach(e=>e.onchange=()=>{S.members[e.dataset.n].n=e.value||'Member';save();fillWho();renderAll()});
- $('mem').querySelectorAll('[data-c]').forEach(e=>e.onchange=()=>{S.members[e.dataset.c].c=e.value;save();renderAll()})}
-$('setBtn').onclick=()=>{$('city').value=S.loc.name;$('units').value=S.units;$('cityMsg').textContent='';
+function renderMem(){
+ $('mem').innerHTML=S.members.map((m,i)=>`<div class="mem"><div class="mrow"><input type="text" value="${esc(m.n)}" data-n="${i}" aria-label="Name ${i+1}"><input type="color" value="${m.c}" data-c="${i}" aria-label="Colour ${i+1}"><button class="x" data-d="${i}" aria-label="Remove ${esc(m.n)}">×</button></div><input type="text" value="${esc(m.gid||'')}" data-g="${i}" placeholder="Google Calendar ID (optional)" aria-label="Google Calendar ID for ${esc(m.n)}"></div>`).join('');
+ $('mem').querySelectorAll('[data-n]').forEach(e=>e.onchange=()=>{S.members[e.dataset.n].n=e.value.trim()||'Member';save();fillWho();renderAll()});
+ $('mem').querySelectorAll('[data-c]').forEach(e=>e.onchange=()=>{S.members[e.dataset.c].c=e.value;save();renderLegend();renderAll()});
+ $('mem').querySelectorAll('[data-g]').forEach(e=>e.onchange=()=>{S.members[e.dataset.g].gid=e.value.trim();save();gcal()});
+ $('mem').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>delMember(+b.dataset.d))}
+function delMember(i){
+ if(S.members.length<2){alert('Keep at least one family member.');return}
+ if(!confirm('Remove '+S.members[i].n+'? Their events will be deleted, and their chores and to-dos become Anyone.'))return;
+ S.members.splice(i,1);
+ S.events=S.events.filter(e=>e.who!==i);S.events.forEach(e=>{if(e.who>i)e.who--});
+ [S.chores,S.todos].forEach(l=>l.forEach(x=>{if(x.who===i)x.who=-1;else if(x.who>i)x.who--}));
+ fil='all';save();fillWho();renderMem();renderAll();gcal()}
+const PAL=['#0f766e','#2563eb','#c026d3','#d97706','#dc2626','#7c3aed','#059669','#db2777','#0891b2','#65a30d'];
+$('memAdd').onclick=()=>{S.members.push({n:'New member',c:PAL[S.members.length%PAL.length],gid:''});save();fillWho();renderMem();renderAll();const l=$('mem').querySelectorAll('[data-n]'),e=l[l.length-1];e.focus();e.select()};
+$('famIn').onchange=()=>{S.family=$('famIn').value.trim()||'Family';save();renderHdr();tick()};
+$('setBtn').onclick=()=>{$('famIn').value=S.family||'Family';$('city').value=S.loc.name;$('units').value=S.units;$('cityMsg').textContent='';
  $('fbUrl').value=C.db||'';$('fbCode').value=C.code||('fam-'+uid());$('gKey').value=S.gcal.key||'';$('gIds').value=(S.gcal.ids||[]).join('\n');renderMem();$('dlg').showModal()};
 $('close').onclick=()=>$('dlg').close();
 $('units').onchange=e=>{S.units=e.target.value;save();weather()};
@@ -346,7 +478,7 @@ $('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjec
 $('imp').onclick=()=>$('file').click();
 $('file').onchange=async e=>{try{S=Object.assign(clone(DEF),JSON.parse(await e.target.files[0].text()));save();fillWho();renderMem();renderAll();weather();gcal()}catch(x){alert('That file is not a valid backup.')}};
 
-function renderAll(){renderCal();renderDay();renderUp();renderG();renderChores();renderMeals()}
+function renderAll(){renderCal();renderDay();renderNext();renderHdr();renderG();renderChores();renderMeals();renderTodo();renderOver()}
 fillWho();tick();renderAll();weather();gcal();connect();wl();
 setInterval(weather,30*60*1000);setInterval(gcal,15*60*1000);
 </script>
