@@ -138,7 +138,7 @@ dialog label{display:block;margin:10px 0 4px;color:var(--mute);font-size:.9rem}
     <div class="widgets">
       <section class="panel" aria-label="Greeting"><div class="sub" id="greet"></div><div class="tm" id="time"></div><div class="sub" id="glance"></div></section>
       <section class="panel wxc" aria-label="Weather"><div class="wx" id="wx"><span class="sub">Loading weather…</span></div></section>
-      <section class="panel" aria-label="Up next"><h2>Up next</h2><div id="next"></div></section>
+      <section class="panel" aria-label="Up next"><h2>Up next</h2><div id="nextUp"></div></section>
     </div>
 
     <section class="panel" aria-label="Planner">
@@ -323,10 +323,10 @@ function renderDay(){
 function renderNext(){
  const n=new Date(),tk=key(n),hm=n.toTimeString().slice(0,5);
  const e=cev().filter(x=>x.date>tk||(x.date===tk&&(!x.time||x.time>=hm))).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')))[0];
- if(!e){$('next').innerHTML='<div class="sub">Nothing coming up.</div>';return}
+ if(!e){$('nextUp').innerHTML='<div class="sub">Nothing coming up.</div>';return}
  const m=M(e.who,'Google Calendar'),dl=new Date(e.date+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});let when;
  if(e.time){const df=(new Date(e.date+'T'+e.time)-n)/6e4;when=df<60?'in '+Math.max(1,Math.round(df))+' min':e.date===tk?'at '+e.time:dl+', '+e.time}else when=e.date===tk?'today':dl;
- $('next').innerHTML=`<div class="nxt"><i class="dot" style="background:${m.c}"></i><b>${esc(e.title)}</b></div><div class="sub">${when}, ${esc(m.n)}</div>`}
+ $('nextUp').innerHTML=`<div class="nxt"><i class="dot" style="background:${m.c}"></i><b>${esc(e.title)}</b></div><div class="sub">${when}, ${esc(m.n)}</div>`}
 function renderOver(){
  const n=new Date(),tk=key(n),hm=n.toTimeString().slice(0,5),LIM=5;
  const dl=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
