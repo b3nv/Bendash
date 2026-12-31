@@ -140,6 +140,43 @@ dialog label{display:block;margin:10px 0 4px;color:var(--mute);font-size:.9rem}
 .quick .side,.quick .top,.quick .widgets,.quick .widgets2{display:none}
 .quick .app{grid-template-columns:1fr}
 @media print{@page{size:landscape;margin:10mm}body{background:#fff}body>*:not(#pr){display:none!important}#pr{display:block;color:#000;font:12px/1.35 sans-serif}#pr h1{font-size:18px;margin:0 0 8px}#pr table{width:100%;border-collapse:collapse;table-layout:fixed}#pr th,#pr td{border:1px solid #666;padding:4px;vertical-align:top}#pr th{background:#eee}}
+/* phone and small-screen polish */
+.grid,.wk{grid-template-columns:repeat(7,minmax(0,1fr))}
+.ovg{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.widgets2{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.lb{grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}
+.mem>input{font-size:16px}
+.days{max-width:100%}
+.row .t{overflow-wrap:anywhere}
+@media (max-width:700px){
+ body{overflow-x:hidden}
+ .wk{grid-template-columns:1fr}
+ .app{padding:10px;gap:10px}.mainc{gap:10px}
+ .panel{padding:12px;border-radius:18px}
+ .side{display:grid;grid-template-columns:1fr auto;grid-template-areas:"brand sbot" "nav nav" "leg leg";gap:8px;align-items:center;min-height:0}
+ .brand{grid-area:brand;margin:0}
+ .sbot{grid-area:sbot;margin:0;flex-direction:row;align-items:center}
+ #nav{grid-area:nav;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+ .leg{grid-area:leg;width:auto;margin:0}.leg h2{display:none}
+ .nv{flex:none;white-space:nowrap;width:auto;padding:8px 12px}
+ #leg{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .lg{flex:none;white-space:nowrap;width:auto;border:1px solid var(--line)}
+ .top{gap:10px}.wp{font-size:1.1rem;padding:8px 12px}.dow{font-size:1.9rem}.full{font-size:.95rem}
+ .tm{font-size:2.2rem}.now .big{font-size:2.2rem}.now .ico{font-size:2.1rem}
+ .cal-head{flex-wrap:wrap}
+ .cal-head h2{order:-1;flex:1 1 100%;text-align:center;font-size:1.25rem}
+ .cal-head button{padding:6px 10px}
+ .cell{padding:4px;aspect-ratio:1/.9;min-height:44px}.cell .n{font-size:.9rem}
+ .form{grid-template-columns:1fr 1fr}.form .wide,.form .pri{grid-column:1/-1}
+ .form input[type=time],.form select{width:100%}
+ .tdform input[type=date]{width:100%}
+ .chform input[type=number]{width:100%!important;flex:1 1 80px}
+ .gform select{flex:1 1 140px}
+ .row{gap:8px}.x{padding:2px 8px}
+ .mday{gap:6px}
+ .toast{bottom:calc(12px + env(safe-area-inset-bottom))}
+ dialog{width:96%;max-height:94vh}
+}
 </style>
 </head>
 <body>
@@ -190,7 +227,7 @@ dialog label{display:block;margin:10px 0 4px;color:var(--mute);font-size:.9rem}
           <input class="wide" type="text" id="evTitle" placeholder="Add an event, e.g. Soccer practice" aria-label="Event title">
           <input type="time" id="evTime" aria-label="Time">
           <select id="evWho" aria-label="Who"></select>
-          <select id="evRep" aria-label="Repeats"><option value="none">No repeat</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select>
+          <select id="evRep" aria-label="Repeats"><option value="none">No repeat</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="quarterly">Every 3 months</option><option value="seasonal">Every season</option><option value="yearly">Yearly</option></select>
           <button class="pri" id="evAdd">Add event</button>
         </div>
         <div class="sub">Tap an event to edit it, set multi-day or repeat options, or delete it.</div>
@@ -224,7 +261,7 @@ dialog label{display:block;margin:10px 0 4px;color:var(--mute);font-size:.9rem}
         <div class="chform">
           <input type="text" id="chText" placeholder="Add a chore, e.g. Take out the bins" aria-label="Chore">
           <select id="chWho" aria-label="Assigned to"></select>
-          <select id="chRep" aria-label="Repeats"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="once">Once</option></select>
+          <select id="chRep" aria-label="Repeats"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option><option value="seasonal">Seasonally</option><option value="yearly">Yearly</option><option value="once">Once</option></select>
           <input type="number" id="chPts" min="1" placeholder="Pts" aria-label="Points" style="width:80px">
           <label class="chk" id="chRotL"><input type="checkbox" id="chRot"> Rotate</label>
           <button class="pri" id="chAdd">Add chore</button>
@@ -283,6 +320,7 @@ dialog label{display:block;margin:10px 0 4px;color:var(--mute);font-size:.9rem}
   <label class="chk"><input type="checkbox" data-opt="note"> Family note</label>
   <label class="chk"><input type="checkbox" data-opt="quote"> Daily quote</label>
   <label class="chk"><input type="checkbox" data-opt="print"> Print weekly view</label>
+  <div class="sub">Set a points multiplier for each person under Family members above (for example 1.5 for a younger child) so everyone can compete fairly.</div>
   <label for="goal">Weekly points goal per person</label>
   <input type="number" id="goal" min="1">
   <h3>This device only</h3>
@@ -320,7 +358,9 @@ const CATS=['Produce','Dairy & eggs','Meat & fish','Bakery','Pantry','Frozen','D
 const KW=[[/apple|banana|berr|lettuce|spinach|tomato|onion|potato|carrot|pepper|cucumber|fruit|veg|lemon|lime|avocado|garlic|broccoli|salad|herb|mushroom|grape|orange|celery|zucchini/i,'Produce'],[/milk|cheese|yogurt|yoghurt|butter|egg|cream/i,'Dairy & eggs'],[/chicken|beef|pork|fish|salmon|turkey|bacon|sausage|ham\b|shrimp|steak|mince/i,'Meat & fish'],[/bread|bun|bagel|tortilla|wrap|muffin|croissant/i,'Bakery'],[/frozen|ice cream|pizza/i,'Frozen'],[/juice|soda|water|coffee|tea\b|beer|wine|\bpop\b/i,'Drinks'],[/soap|detergent|paper|towel|tissue|toilet|shampoo|sponge|foil|cleaner|toothpaste|garbage|trash/i,'Household'],[/rice|pasta|flour|sugar|oil|sauce|cereal|beans|spice|salt|oats|nuts|snack|chips|cracker|peanut|soup|honey|jam/i,'Pantry']];
 const guessCat=t=>{const k=KW.find(x=>x[0].test(t));return k?k[1]:'Other'};
 const QUOTES=['Small steps every day add up.','Today is a good day to be kind.','Make time for the people you love.','Done is better than perfect.','Every day is a fresh start.','Teamwork makes everything easier.','Be the reason someone smiles today.','Home is where the good stuff happens.','Work hard, rest well, laugh often.','Progress, not perfection.','Good things take time.','Dream big and start small.'];
-const REPS=[['none','Does not repeat'],['daily','Every day'],['weekly','Every week'],['monthly','Every month'],['yearly','Every year']];
+const REPS=[['none','Does not repeat'],['daily','Every day'],['weekly','Every week'],['monthly','Every month'],['quarterly','Every 3 months'],['seasonal','Every season (Mar, Jun, Sep, Dec 1st)'],['yearly','Every year']];
+const CREPS=[['daily','Daily'],['weekly','Weekly'],['monthly','Monthly'],['quarterly','Quarterly'],['seasonal','Seasonally'],['yearly','Yearly'],['once','Once']];
+const CLBL=CREPS.reduce((o,x)=>{o[x[0]]=x[1].toLowerCase();return o},{});
 const PAL=['#0f766e','#2563eb','#c026d3','#d97706','#dc2626','#7c3aed','#059669','#db2777','#0891b2','#65a30d'];
 
 const $=id=>document.getElementById(id);
@@ -378,9 +418,9 @@ function applyOp(o){
  if(o.m==='PUT'){S[c].push(o.body);S[c].sort((a,b)=>(a.o||0)-(b.o||0))}}
 const sig=()=>JSON.stringify([S.loc,S.units,S.gcal,S.members.map(m=>m.gid)]);
 function rebuild(){
- const s0=sig(),g=n=>Object.values(R[n]||{}).filter(x=>x&&typeof x==='object').sort((a,b)=>(a.o||0)-(b.o||0));
- COLS.forEach(c=>{S[c]=g(c)});S.meals=R.meals||{};
- if(R.cfg)CFG.forEach(k=>{if(R.cfg[k]!==undefined)S[k]=R.cfg[k]});
+ const s0=sig(),g=n=>Object.values(R[n]||{}).filter(x=>x&&typeof x==='object').map(x=>Object.assign({},x)).sort((a,b)=>(a.o||0)-(b.o||0));
+ COLS.forEach(c=>{S[c]=g(c)});S.meals=JSON.parse(JSON.stringify(R.meals||{}));
+ if(R.cfg)CFG.forEach(k=>{if(R.cfg[k]!==undefined)S[k]=JSON.parse(JSON.stringify(R.cfg[k]))});
  S.opts=Object.assign({},OPTS,S.opts||{});
  if(!S.members.length){S.members=DEF().members;S.members.forEach(m=>q('PUT','members/'+m.id,m))}
  Q.forEach(applyOp);persist();fillWho();renderAll();if(sig()!==s0){weather();gcal()}}
@@ -449,13 +489,15 @@ async function gcal(){
  $('gWarn').hidden=!gErr;renderLegend();renderAll()}
 
 /* ---------- events: repeats and multi-day ---------- */
+const seasonDate=k=>new Date(2000+Math.floor(k/4),[2,5,8,11][((k%4)+4)%4],1,12);
 function expand(e,from,to){
  const out=[],start=pd(e.date),span=e.end&&e.end>e.date?Math.round((pd(e.end)-start)/864e5):0,ex=(e.ex||'').split(','),rep=e.rep||'none';
  const add=d=>{const k=key(d);if(ex.includes(k))return;for(let j=0;j<=span;j++){const kk=addD(k,j);if(kk>=from&&kk<=to)out.push(Object.assign({},e,{date:kk,occ:k,first:j===0}))}};
  if(rep==='none'){add(start);return out}
- const nth=i=>{const d=new Date(start);
+ let k0=0;if(rep==='seasonal'){for(k0=(start.getFullYear()-2000)*4;seasonDate(k0)<start;k0++);}
+ const nth=i=>{if(rep==='seasonal')return seasonDate(k0+i);const d=new Date(start);
   if(rep==='daily')d.setDate(d.getDate()+i);else if(rep==='weekly')d.setDate(d.getDate()+7*i);
-  else{const dm=start.getDate();d.setDate(1);if(rep==='monthly')d.setMonth(start.getMonth()+i);else d.setFullYear(start.getFullYear()+i);d.setDate(Math.min(dm,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}return d};
+  else{const dm=start.getDate();d.setDate(1);if(rep==='monthly'||rep==='quarterly')d.setMonth(start.getMonth()+i*(rep==='quarterly'?3:1));else d.setFullYear(start.getFullYear()+i);d.setDate(Math.min(dm,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}return d};
  let i=0;if(rep==='daily'||rep==='weekly'){const st=rep==='daily'?1:7;i=Math.max(0,Math.floor((pd(from)-start)/864e5/st)-Math.ceil(span/st)-1)}
  for(let n=0;n<900;n++,i++){const d=nth(i),k=key(d);if(k>to||(e.until&&k>e.until))break;add(d)}
  return out}
@@ -514,7 +556,7 @@ function renderLegend(){
 function fillWho(){
  const mo=S.members.map(m=>`<option value="${esc(m.id)}">${esc(m.n)}</option>`).join(''),any=mo+'<option value="">Anyone</option>';
  const keep=(id,h)=>{const e=$(id),v=e.value,had=e.options.length;e.innerHTML=h;if(had&&[...e.options].some(x=>x.value===v))e.value=v};
- keep('evWho',mo);keep('chWho',any);keep('tdWho',any);keep('tdFil','<option value="all">Everyone</option>'+any);
+ keep('evWho',mo);keep('chWho',any);keep('tdWho',any);keep('tdFil','<option value="all">Everyone</option>'+mo+'<option value="none">Anyone</option>');
  $('gCat').innerHTML='<option value="">Auto category</option>'+CATS.map(c=>`<option>${c}</option>`).join('');renderLegend()}
 $('evAdd').onclick=()=>{const t=$('evTitle').value.trim();if(!t)return $('evTitle').focus();
  put('events',{id:uid(),o:Date.now(),title:t,date:sel,end:'',time:$('evTime').value,who:$('evWho').value,rep:$('evRep').value,until:'',cd:false,ex:''});
@@ -535,7 +577,7 @@ function bind(box,col,type,label,onchk){
 /* ---------- to-dos ---------- */
 function renderTodo(){
  const f=$('tdFil').value||'all',tk=key(new Date());
- const l=S.todos.filter(t=>f==='all'||t.who===f).sort((a,b)=>(a.done-b.done)||(a.due||'9').localeCompare(b.due||'9'));
+ const l=S.todos.filter(t=>f==='all'||(f==='none'?!t.who:t.who===f)).sort((a,b)=>(a.done-b.done)||(a.due||'9').localeCompare(b.due||'9'));
  $('tdList').innerHTML=l.length?l.map(t=>{const m=M(t.who),late=!t.done&&t.due&&t.due<tk;
   return `<div class="row ${t.done?'done':''}"><input type="checkbox" data-id="${t.id}" ${t.done?'checked':''} aria-label="Done: ${esc(t.text)}"><span class="t clk" data-ed="${t.id}" tabindex="0" role="button"><b>${esc(t.text)}</b>${t.due?` <span class="sub ${late?'late':''}">${late?'Overdue, ':'Due '}${dl(t.due)}</span>`:''}</span><i class="dot" style="background:${m.c}"></i><span class="sub">${esc(m.n)}</span><button class="x" data-del="${t.id}" aria-label="Remove to-do">×</button></div>`}).join(''):'<div class="empty">Nothing to do. Add a to-do above.</div>';
  bind($('tdList'),'todos','todo','To-do',(it,c)=>{it.done=c;put('todos',it);renderAll()})}
@@ -545,27 +587,37 @@ $('tdFil').onchange=renderTodo;
 $('tdClear').onclick=()=>{const d=S.todos.filter(t=>t.done);if(d.length)remove('todos',d,'Completed to-do')};
 
 /* ---------- chores, points, rotation ---------- */
-const choreDone=c=>!!c.last&&(c.rep==='daily'?c.last===key(new Date()):c.rep==='weekly'?c.last>=key(mon(new Date())):true);
+function periodId(rep,k){const d=pd(k),y=d.getFullYear(),m=d.getMonth();
+ if(rep==='daily')return k;if(rep==='weekly')return key(mon(d));if(rep==='monthly')return k.slice(0,7);
+ if(rep==='quarterly')return y+'Q'+Math.floor(m/3);
+ if(rep==='seasonal')return (m===11?y+1:y)+'S'+Math.floor(((m+1)%12)/3);
+ if(rep==='yearly')return String(y);return 'once'}
+function periodIndex(rep,k){const d=pd(k),y=d.getFullYear(),m=d.getMonth(),dd=Math.round((d-pd('2020-01-06'))/864e5);
+ if(rep==='daily')return dd;if(rep==='weekly')return Math.floor(dd/7);if(rep==='monthly')return (y-2020)*12+m;
+ if(rep==='quarterly')return (y-2020)*4+Math.floor(m/3);
+ if(rep==='seasonal')return ((m===11?y+1:y)-2020)*4+Math.floor(((m+1)%12)/3);
+ if(rep==='yearly')return y-2020;return 0}
+const choreDone=c=>!!c.last&&(c.rep==='once'||periodId(c.rep,c.last)===periodId(c.rep,key(new Date())));
 function assignee(c){
  if(!(S.opts.rotate&&c.rot)||c.rep==='once'||!S.members.length)return c.who;
- const base=Math.max(0,S.members.findIndex(m=>m.id===c.who)),days=Math.round((pd(key(new Date()))-pd('2020-01-06'))/864e5),per=Math.floor(days/(c.rep==='weekly'?7:1));
+ const base=Math.max(0,S.members.findIndex(m=>m.id===c.who)),per=periodIndex(c.rep,key(new Date()));
  return S.members[(((base+per)%S.members.length)+S.members.length)%S.members.length].id}
 function toggleChore(c,done){
  if(done){c.last=key(new Date());
-  if(S.opts.points){const a=assignee(c);if(a){const p={id:uid(),o:Date.now(),who:a,pts:+c.pts||1,date:c.last};put('pts',p);c.lid=p.id}}}
+  if(S.opts.points){const a=assignee(c);if(a){const mu=M(a).mult||1,p={id:uid(),o:Date.now(),who:a,pts:Math.round((+c.pts||1)*mu*100)/100,mult:mu,date:c.last};put('pts',p);c.lid=p.id}}}
  else{c.last='';if(c.lid){if(S.pts.some(x=>x.id===c.lid))del('pts',c.lid);c.lid=''}}
  put('chores',c);renderAll()}
 function renderLb(){
- const w0=key(mon(new Date())),tk=key(new Date()),goal=+S.opts.goal||10;
+ const w0=key(mon(new Date())),tk=key(new Date()),goal=+S.opts.goal||10,fp=x=>String(Math.round(x*10)/10);
  $('lb').innerHTML=S.members.map(m=>{const mine=S.pts.filter(p=>p.who===m.id),wp=mine.filter(p=>p.date>=w0).reduce((s,p)=>s+(+p.pts||0),0),days=new Set(mine.map(p=>p.date));
   let d=days.has(tk)?tk:addD(tk,-1),st=0;while(days.has(d)){st++;d=addD(d,-1)}
-  return `<div class="lbc"><i class="dot" style="background:${m.c}"></i> <b>${esc(m.n)}</b><div><span class="cdn" style="font-size:1.6rem">${wp}</span> <span class="sub">/ ${goal} pts this week${wp>=goal?' 🎉':''}</span></div><div class="sub">${st?'🔥 '+st+' day streak':'No streak yet'}</div><div class="bar"><i style="width:${Math.min(100,wp/goal*100)}%"></i></div></div>`}).join('')}
+  return `<div class="lbc"><i class="dot" style="background:${m.c}"></i> <b>${esc(m.n)}</b>${(m.mult||1)!==1?` <span class="sub">×${m.mult}</span>`:''}<div><span class="cdn" style="font-size:1.6rem">${fp(wp)}</span> <span class="sub">/ ${goal} pts this week${wp>=goal?' 🎉':''}</span></div><div class="sub">${st?'🔥 '+st+' day streak':'No streak yet'}</div><div class="bar"><i style="width:${Math.min(100,wp/goal*100)}%"></i></div></div>`}).join('')}
 function renderChores(){
  $('lb').hidden=!S.opts.points;if(S.opts.points)renderLb();
  $('chPts').hidden=!S.opts.points;$('chRotL').hidden=!S.opts.rotate;
  const l=S.chores.slice().sort((a,b)=>choreDone(a)-choreDone(b));
  $('chList').innerHTML=l.length?l.map(c=>{const m=M(assignee(c)),d=choreDone(c);
-  return `<div class="row ${d?'done':''}"><input type="checkbox" data-id="${c.id}" ${d?'checked':''} aria-label="Done: ${esc(c.text)}"><span class="t clk" data-ed="${c.id}" tabindex="0" role="button"><b>${esc(c.text)}</b> <span class="sub">${c.rep}${S.opts.points?', '+(c.pts||1)+' pt':''}${S.opts.rotate&&c.rot?', rotates':''}</span></span><i class="dot" style="background:${m.c}"></i><span class="sub">${esc(m.n)}</span><button class="x" data-del="${c.id}" aria-label="Remove chore">×</button></div>`}).join(''):'<div class="empty">No chores yet. Add one above.</div>';
+  return `<div class="row ${d?'done':''}"><input type="checkbox" data-id="${c.id}" ${d?'checked':''} aria-label="Done: ${esc(c.text)}"><span class="t clk" data-ed="${c.id}" tabindex="0" role="button"><b>${esc(c.text)}</b> <span class="sub">${CLBL[c.rep]||c.rep}${S.opts.points?', '+(c.pts||1)+' pt'+((m.mult||1)!==1?' (×'+m.mult+')':''):''}${S.opts.rotate&&c.rot?', rotates':''}</span></span><i class="dot" style="background:${m.c}"></i><span class="sub">${esc(m.n)}</span><button class="x" data-del="${c.id}" aria-label="Remove chore">×</button></div>`}).join(''):'<div class="empty">No chores yet. Add one above.</div>';
  bind($('chList'),'chores','chore','Chore',toggleChore)}
 $('chAdd').onclick=()=>{const t=$('chText').value.trim();if(!t)return $('chText').focus();
  put('chores',{id:uid(),o:Date.now(),text:t,who:$('chWho').value,rep:$('chRep').value,pts:+$('chPts').value||1,rot:$('chRot').checked,last:'',lid:''});
@@ -652,7 +704,7 @@ function renderOver(){
  const gr=S.groceries.filter(i=>!i.done).sort((a,b)=>b.o-a.o);
  const grR=gr.slice(0,LIM+1).map(i=>`<div class="row"><span class="t">${S.opts.qty&&i.qty?esc(i.qty)+' × ':''}${esc(i.text)}</span></div>`);
  const ch=S.chores.filter(c=>!choreDone(c));
- const chR=ch.slice(0,LIM).map(c=>{const m=M(assignee(c));return `<div class="row"><i class="dot" style="background:${m.c}"></i><span class="t"><b>${esc(c.text)}</b><br><span class="sub">${esc(m.n)}, ${c.rep}</span></span></div>`});
+ const chR=ch.slice(0,LIM).map(c=>{const m=M(assignee(c));return `<div class="row"><i class="dot" style="background:${m.c}"></i><span class="t"><b>${esc(c.text)}</b><br><span class="sub">${esc(m.n)}, ${CLBL[c.rep]||c.rep}</span></span></div>`});
  const mR=[];
  for(let i=0;i<7&&mR.length<4;i++){const k=addD(tk,i),m=S.meals[k]||{};
   const p=[['d','Dinner'],['l','Lunch'],['b','Breakfast']].filter(x=>m[x[0]]).map(x=>x[1]+': '+esc(m[x[0]]));
@@ -668,7 +720,7 @@ const memOpts=any=>(any?[['','Anyone']]:[]).concat(S.members.map(m=>[m.id,m.n]))
 const SP={
  event:()=>[['title','Title','text'],['date','Date','date'],['end','Ends on (optional, for multi-day)','date'],['time','Time (leave blank for all day)','time'],['who','Who','sel',memOpts(true)],['rep','Repeats','sel',REPS],['until','Repeat until (optional)','date']].concat(S.opts.countdown?[['cd','Show as a countdown card','chk']]:[]),
  todo:()=>[['text','To-do','text'],['who','Assigned to','sel',memOpts(true)],['due','Due date','date']],
- chore:()=>[['text','Chore','text'],['who','Assigned to','sel',memOpts(true)],['rep','Repeats','sel',[['daily','Daily'],['weekly','Weekly'],['once','Once']]]].concat(S.opts.points?[['pts','Points','number']]:[]).concat(S.opts.rotate?[['rot','Rotate between family members','chk']]:[]),
+ chore:()=>[['text','Chore','text'],['who','Assigned to','sel',memOpts(true)],['rep','Repeats','sel',CREPS]].concat(S.opts.points?[['pts','Points','number']]:[]).concat(S.opts.rotate?[['rot','Rotate between family members','chk']]:[]),
  grocery:()=>[['text','Item','text']].concat(S.opts.qty?[['qty','Quantity','text']]:[]).concat(S.opts.cats?[['cat','Category','sel',CATS.map(c=>[c,c])]]:[]),
  fav:()=>[['name','Meal name','text'],['ing','Ingredients (one per line)','area']],
  note:()=>[['note','Family note','area']]};
@@ -698,7 +750,7 @@ $('edSave').onclick=()=>{
  if(t==='event'){if(!it.end||it.end<=it.date)it.end='';if(it.rep==='none')it.until=''}
  put(COL[t],it);$('ed').close();renderAll();if(ED.after)ED.after(it)};
 $('edDel').onclick=()=>{const t=ED.type,it=ED.it;$('ed').close();remove(COL[t],[it],TT[t].charAt(0).toUpperCase()+TT[t].slice(1))};
-$('edSkip').onclick=()=>{const it=ED.it,oc=ED.occ;it.ex=(it.ex?it.ex+',':'')+oc;put('events',it);$('ed').close();renderAll();toast('Skipped '+dl(oc),()=>{it.ex=it.ex.split(',').filter(x=>x!==oc).join(',');put('events',it);renderAll()})};
+$('edSkip').onclick=()=>{const it=ED.it;it.ex=(it.ex?it.ex+',':'')+ED.occ;put('events',it);$('ed').close();renderAll();toast('Skipped '+dl(ED.occ),()=>{it.ex=it.ex.split(',').filter(x=>x!==ED.occ).join(',');put('events',it);renderAll()})};
 $('edCancel').onclick=()=>$('ed').close();
 
 /* ---------- navigation ---------- */
@@ -709,15 +761,16 @@ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
 
 /* ---------- settings ---------- */
 function renderMem(){
- $('mem').innerHTML=S.members.map((m,i)=>`<div class="mem"><div class="mrow"><input type="text" value="${esc(m.n)}" data-n="${m.id}" aria-label="Name ${i+1}"><input type="color" value="${m.c}" data-c="${m.id}" aria-label="Colour ${i+1}"><button class="x" data-d="${m.id}" aria-label="Remove ${esc(m.n)}">×</button></div><input type="text" value="${esc(m.gid||'')}" data-g="${m.id}" placeholder="Google Calendar ID (optional)" aria-label="Google Calendar ID for ${esc(m.n)}"></div>`).join('');
+ $('mem').innerHTML=S.members.map((m,i)=>`<div class="mem"><div class="mrow"><input type="text" value="${esc(m.n)}" data-n="${m.id}" aria-label="Name ${i+1}"><input type="color" value="${m.c}" data-c="${m.id}" aria-label="Colour ${i+1}"><button class="x" data-d="${m.id}" aria-label="Remove ${esc(m.n)}">×</button></div><input type="text" value="${esc(m.gid||'')}" data-g="${m.id}" placeholder="Google Calendar ID (optional)" aria-label="Google Calendar ID for ${esc(m.n)}">${S.opts.points?`<div class="mrow" style="margin-top:6px"><label for="mult_${m.id}" class="sub" style="margin:0;align-self:center;flex:1">Points multiplier</label><input type="number" id="mult_${m.id}" data-m="${m.id}" step="0.25" min="0.25" max="10" value="${m.mult||1}" style="width:110px"></div>`:''}</div>`).join('');
  const mm=id=>S.members.find(m=>m.id===id);
  $('mem').querySelectorAll('[data-n]').forEach(e=>e.onchange=()=>{const m=mm(e.dataset.n);m.n=e.value.trim()||'Member';put('members',m);fillWho();renderAll()});
  $('mem').querySelectorAll('[data-c]').forEach(e=>e.onchange=()=>{const m=mm(e.dataset.c);m.c=e.value;put('members',m);renderLegend();renderAll()});
  $('mem').querySelectorAll('[data-g]').forEach(e=>e.onchange=()=>{const m=mm(e.dataset.g);m.gid=e.value.trim();put('members',m);gcal()});
+ $('mem').querySelectorAll('[data-m]').forEach(e=>e.onchange=()=>{const m=mm(e.dataset.m);m.mult=Math.min(10,Math.max(.25,+e.value||1));e.value=m.mult;put('members',m);renderAll()});
  $('mem').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>delMember(b.dataset.d))}
 function delMember(id){
  if(S.members.length<2){alert('Keep at least one family member.');return}
- const m=S.members.find(x=>x.id===id);
+ const m=mm=S.members.find(x=>x.id===id);
  if(!confirm('Remove '+m.n+'? Their events will be deleted, and their chores and to-dos become Anyone.'))return;
  S.events.filter(e=>e.who===id).forEach(e=>del('events',e.id));
  ['chores','todos'].forEach(c=>S[c].filter(x=>x.who===id).forEach(x=>{x.who='';put(c,x)}));
@@ -730,7 +783,7 @@ $('setBtn').onclick=()=>{$('famIn').value=S.family||'Family';$('city').value=S.l
  $('fbUrl').value=C.db||'';$('fbCode').value=C.code||('fam-'+uid());$('gKey').value=S.gcal.key||'';$('gIds').value=S.gcal.ids||'';
  $('qLink').value=location.href.split('#')[0]+'#quick';renderMem();$('dlg').showModal()};
 $('close').onclick=()=>$('dlg').close();
-document.querySelectorAll('[data-opt]').forEach(c=>c.onchange=()=>{S.opts[c.dataset.opt]=c.checked;setCfg();renderAll()});
+document.querySelectorAll('[data-opt]').forEach(c=>c.onchange=()=>{S.opts[c.dataset.opt]=c.checked;setCfg();renderAll();if($('dlg').hasAttribute('open'))renderMem()});
 $('goal').onchange=()=>{S.opts.goal=+$('goal').value||10;setCfg();renderAll()};
 const saveD=()=>{D={dim:$('dimOn').checked,from:$('dimFrom').value||'22:00',to:$('dimTo').value||'06:00',ret:$('retOn').checked,min:+$('retMin').value||5};lsSet(DKEY,D);dimTick()};
 ['dimOn','dimFrom','dimTo','retOn','retMin'].forEach(i=>$(i).onchange=saveD);
